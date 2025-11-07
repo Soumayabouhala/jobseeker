@@ -1,0 +1,10 @@
+const express=require('express')
+const{createRH,getAllRH,getRHById,deletRH,updateRH}=require("../controllers/rhController")
+const upload = require('../midelwarres/upload')
+const router=express.Router()
+router.post('/add',upload.single('logo'),createRH)
+router.get('/getall',getAllRH)
+router.get('/getbyid/:id',getRHById)
+router.put('/update/:id',upload.single('logo'),updateRH)
+router.delete('/delete/:id',deletRH)
+module.exports=router

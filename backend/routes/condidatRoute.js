@@ -1,0 +1,10 @@
+const express=require ('express')
+const upload = require('../midelwarres/upload')
+const {createCandidat,getAllCondidat,getCondidatById,deletCondidat,updateCondidat}=require ('../controllers/condidatController')
+const router=express.Router()
+router.post('/add',upload.single('cv'),createCandidat)
+router.get('/getall',getAllCondidat)
+router.get('/getbyid/:id',getCondidatById)
+router.put('/update/:id',upload.single('cv'),updateCondidat)
+router.delete('/delete/:id',deletCondidat)
+module.exports=router
