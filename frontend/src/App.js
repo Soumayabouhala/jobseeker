@@ -14,6 +14,7 @@ import PricingPlan from "./pages/PricingPlan";
 import About from "./pages/About";
 import UpdateProfile from "./pages/UpdateProfile";
 import Rhdashbores from "./pages/Rhdashbores";
+import ListeCandidatures from "./pages/ListeCondidature";
 function App() {
   return (
     <Router>
@@ -34,6 +35,7 @@ function App() {
         <Route path="/Aboutus" element={<About/>}/>
         <Route path="/Updateprofilecondidat" element={<UpdateProfile/>}/>
         <Route path="/Rhdashbores" element={<Rhdashbores/>}/>
+        <Route path="/Listecondidature" element={<ListeCandidatures/>}/>
       </Routes>
     </Router>
   );

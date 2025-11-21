@@ -15,6 +15,24 @@ function Categorie() {
         console.log("donner introuvable",error)
       }
     }
+  const postuler=async(offreId)=>{
+    try {
+      const token = localStorage.getItem("token")
+      if (!token) {
+        alert("Vous devez être connecté pour postuler.")
+        return;
+      }
+      const respanse=await Api.postuler(offreId)
+      alert("Candidature envoyée avec succès !")
+    console.log(respanse.data.data)
+    } catch (error) {
+      if (error.response?.status === 400) {
+      alert("Vous avez déjà postulé à cette offre.")
+    } else {
+      alert("Erreur lors de la postulation.")
+    }
+    }
+  }
   useEffect(()=>{
     getOffre()
     },[])
@@ -96,10 +114,10 @@ function Categorie() {
                   <img src="assets/images/job1.png" alt="job" />
                 </div>
               </div>
+                <button className="template-btn" onClick={()=>postuler(i._id)}>Postuler</button>
             </div>
               ))
-            ):(<p className="text-center"> aucune offre disponible</p>)}
-            
+            ):(<p className="text-center"> aucune offre disponible</p>)}            
           </div>
           <div className="more-job-btn mt-5 text-center">
             <a href="#" className="template-btn">more job post</a>

@@ -22,6 +22,8 @@ function Login() {
       console.log("data",respanse.data.data)
       const user=respanse.data.data
       const role=user?.role
+      const accessToken = respanse.data.accessToken
+      localStorage.setItem("token", accessToken)
       if(role==="condidat"){
         alert("authentifier avec succe")
         const userData={

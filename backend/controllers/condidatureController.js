@@ -3,20 +3,30 @@ const condidat=require('../models/condidatModel')
 const offreDemploi=require('../models/offreDemploiModel')
 const createCondidature=async(req,res)=>{
     try {
-        const newCondidature=new condidature(req.body)
-        await condidat.findByIdAndUpdate(req.body.condidatId,{$push:{condidatureId:newCondidature._id}})
-        await offreDemploi.findByIdAndUpdate(req.body.offreDemploiId,{$push:{condidatureId:newCondidature._id}})
-        const savedCondidature = await newCondidature.save()
-        return res.status(201).json({success:true,message:'condiature ajouter',data:savedCondidature})
+        const offreDemploiId=req.params.offreDemploiId
+        const condidatId=req.user.id
+        const offre=await offreDemploi.findById(offreDemploiId)
+        if(!offre){
+            return res.status(404).json({message:"offre non trouve"})
+        }
+        const condidatureExiste=await condidature.findOne({condidatId,offreDemploiId})
+        if(condidatureExiste){
+            return res.status(400).json({message:"vous avez deja envoyer une condidature a cette offre"})
+        }
+        const nouvelleCondidature=new condidature({condidatId,offreDemploiId})
+        console.log("les donnes",nouvelleCondidature)
+        await nouvelleCondidature.save()
+        return res.status(201).json({message:"condidature envoyer avec succes",data:nouvelleCondidature})
     } catch (error) {
         return res.status(500).json({success:false,message:error.message})
     }
 }
-const getAllCondidature=async(req,res)=>{
+const getCondidatureParOffre=async(req,res)=>{
     try {
-        const condidatures=await condidature.find().populate({path:"offreDemploiId",module:"offreDemploi"})
-        .populate({path:"condidatId",module:"condidat"})
-        return res.status(200).json({success:true,data:condidatures})
+        const {offreDemploiId}=req.params
+        const condidatures=await condidature.find({offreDemploiId})
+        .populate("condidatId"," nom email cv")
+        return res.status(200).json(condidatures)
     } catch (error) {
        return res.status(500).json({success:false,message:error.message}) 
     }
@@ -66,4 +76,4 @@ const updateCondidature=async(req,res)=>{
     }
     
 }
-module.exports={createCondidature,getAllCondidature,getByIdCandidature,deletCondidature,updateCondidature}
+module.exports={createCondidature,getCondidatureParOffre,getByIdCandidature,deletCondidature,updateCondidature}

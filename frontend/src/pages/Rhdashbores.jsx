@@ -1,10 +1,11 @@
 import React, { useEffect, useState } from 'react'
 import { useDispatch } from 'react-redux';
 import Api from '../service/Api';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 
 function Rhdashbores() {
   const [offres, setOffres] = useState([])
+  const navigate=useNavigate()
   const [formData, setFormData] = useState({
     titre: '',
     lieu: '',
@@ -55,6 +56,9 @@ function Rhdashbores() {
     } catch (error) {
       console.log("Erreur lors de la suppression", error)
     }
+  }
+  const handleViewCandidatures = (offreId) => {
+    navigate("/Listecondidature")
   }
   return (
     <div>
@@ -203,6 +207,9 @@ function Rhdashbores() {
                               className="btn btn-danger btn-sm"
                               onClick={() => handleDelete(offre.id)}>
                                 Supprimer</button>
+                            <button className="btn btn-info btn-sm"
+                              onClick={() => handleViewCandidatures(offre.id)}>
+                              Voir candidatures</button>
                           </td>
                         </tr>))}
                     </tbody>

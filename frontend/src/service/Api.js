@@ -47,5 +47,15 @@ const updateOffre=(id,data)=>{
 const deleteOffre=(id)=>{
   return AxiosContext.delete(`/offre/delete/${id}`)
 }
+const getCondidatures=(offreDemploiId)=>{
+  return AxiosContext.get(`condidature/offre/${offreDemploiId}` , {}, {
+    headers: {Authorization: "Bearer " + localStorage.getItem("token")}
+    }) 
+}
+const postuler=(offreDemploiId)=>{
+  return AxiosContext.post(`condidature/postuler/${offreDemploiId}` , {}, {
+    headers: {Authorization: "Bearer " + localStorage.getItem("token")}
+    }) 
+}
 export default {getCategorie,getRh,login,registreCondidat,registreRh,resetPassword,forgetPassword,getOffre
-  ,updateProfileCondidat,updatePasswordCondidat,createOffre,updateOffre,deleteOffre}
+  ,updateProfileCondidat,updatePasswordCondidat,createOffre,updateOffre,deleteOffre,getCondidatures,postuler}
