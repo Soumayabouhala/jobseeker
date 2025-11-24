@@ -39,20 +39,36 @@ const getOffreById=async(req,res)=>{
         return res.status(500).json({success:false,error:error.message})
     }
 }
-const deletOffre=async(req,res)=>{
-    try {
-        const offerData=await offreDemploi.findById(req.params.id)
-        if(!offerData){
-            return res.status(404).json({success:false,message:"offre non trouver"})
-        }
-        await categorieDoffre.findByIdAndUpdate(offerData.categorieDoffreId,{$pull:{categorieDoffreId:req.params.id}})
-        await rh.findByIdAndUpdate(offerData.rhId,{$pull:{rhId:req.params.id}})
-        await offreDemploi.findByIdAndDelete(req.params.id)
-        return res.status(200).json({success:true,message: "offre d'emploi supprime"})
-    } catch (error) {
-        return res.status(500).json({success:false,message:error.message})
+const deletOffre = async (req, res) => {
+  try {
+    const offerData = await offreDemploi.findById(req.params.id)
+    if (!offerData) {
+      return res.status(404).json({ success: false, message: "offre non trouvée" })
     }
+
+    if (offerData.categorieDoffreId) {
+      await categorieDoffre.findByIdAndUpdate(
+        offerData.categorieDoffreId,
+        { $pull: { offreDemploiId: offerData._id } }
+      )
+    }
+
+    if (offerData.rhId) {
+      await rh.findByIdAndUpdate(
+        offerData.rhId,
+        { $pull: { offreDemploiId: offerData._id } }
+      )
+    }
+
+    await offreDemploi.findByIdAndDelete(req.params.id)
+
+    return res.status(200).json({ success: true, message: "offre d'emploi supprimée" })
+  } catch (error) {
+    console.error("Erreur lors de la suppression :", error)
+    return res.status(500).json({ success: false, message: error.message })
+  }
 }
+
 const updateOffre=async(req,res)=>{
     try{
     const offre=await offreDemploi.findById(req.params.id)

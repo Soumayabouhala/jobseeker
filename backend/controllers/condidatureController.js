@@ -13,7 +13,9 @@ const createCondidature=async(req,res)=>{
         if(condidatureExiste){
             return res.status(400).json({message:"vous avez deja envoyer une condidature a cette offre"})
         }
-        const nouvelleCondidature=new condidature({condidatId,offreDemploiId})
+        const nouvelleCondidature=new condidature({condidatId,offreDemploiId,
+            cv:req.file?req.file.filename:null , motivation:req.body.motivation
+        })
         console.log("les donnes",nouvelleCondidature)
         await nouvelleCondidature.save()
         return res.status(201).json({message:"condidature envoyer avec succes",data:nouvelleCondidature})

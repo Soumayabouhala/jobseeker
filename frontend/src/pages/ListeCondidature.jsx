@@ -3,13 +3,13 @@ import axios from "axios";
 import Api from "../service/Api";
 import { Link } from "react-router-dom";
 
-function ListeCandidatures({ offreId }) {
+function ListeCandidatures({ offreDemploiId }) {
   const [candidatures, setCandidatures] = useState([]);
   const [loading, setLoading] = useState(true);
 
   const fetchCandidatures = async () => {
     try {
-      const respanse=await Api.getCondidatures(offreId)
+      const respanse=await Api.getCondidatures(offreDemploiId)
 
       setCandidatures(respanse.data);
       setLoading(false);
@@ -21,7 +21,7 @@ function ListeCandidatures({ offreId }) {
 
   useEffect(() => {
     fetchCandidatures();
-  }, [offreId]);
+  }, [offreDemploiId]);
 
   if (loading) return <p>Chargement...</p>;
 

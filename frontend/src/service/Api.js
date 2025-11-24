@@ -42,19 +42,22 @@ const createOffre=(data)=>{
   return AxiosContext.post("/offre/add",data)
 }
 const updateOffre=(id,data)=>{
-  return AxiosContext.put(`offre/update/${id}`,data)
+  return AxiosContext.put(`/offre/update/${id}`,data)
 }
 const deleteOffre=(id)=>{
   return AxiosContext.delete(`/offre/delete/${id}`)
 }
 const getCondidatures=(offreDemploiId)=>{
-  return AxiosContext.get(`condidature/offre/${offreDemploiId}` , {}, {
-    headers: {Authorization: "Bearer " + localStorage.getItem("token")}
-    }) 
+  return AxiosContext.get(`/condidature/offre/${offreDemploiId}` , {
+    headers: {
+  Authorization: `Bearer ${localStorage.getItem("token")}`,
+  "Content-Type": "multipart/form-data"}}) 
 }
-const postuler=(offreDemploiId)=>{
-  return AxiosContext.post(`condidature/postuler/${offreDemploiId}` , {}, {
-    headers: {Authorization: "Bearer " + localStorage.getItem("token")}
+const postuler=(offreDemploiId,formData)=>{
+  return AxiosContext.post(`/condidature/postuler/${offreDemploiId}` , formData , {
+    headers: {
+  Authorization: `Bearer ${localStorage.getItem("token")}`,
+  "Content-Type": "multipart/form-data"}
     }) 
 }
 export default {getCategorie,getRh,login,registreCondidat,registreRh,resetPassword,forgetPassword,getOffre

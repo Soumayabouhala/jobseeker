@@ -36,7 +36,7 @@ const login=async(req,res)=>{
         }
         const motpass=await bcrypt.compare(password,verifyUser.password)
         if(!motpass){
-            return res.status(400).json({message:'password incorect'})
+            return res.status(400).json({message:'password incorrect'})
         }
         console.log("password de utilisateur",motpass)
         const accessToken=generationDeAccessToken(verifyUser)
